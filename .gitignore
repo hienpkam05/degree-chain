@@ -1,0 +1,38 @@
+# ===== Dependencies =====
+node_modules/
+
+# ===== Secrets (KHÔNG BAO GIỜ commit private key / RPC key) =====
+.env
+.env.*
+!.env.example
+
+# ===== Hardhat (contracts/) =====
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+contracts/coverage/
+contracts/coverage.json
+contracts/gas-report.txt
+contracts/ignition/deployments/chain-31337/
+
+# ===== Frontend (frontend/) =====
+frontend/dist/
+frontend/.vite/
+*.local
+*.tsbuildinfo
+
+# ===== Logs =====
+logs/
+*.log
+npm-debug.log*
+
+# ===== OS / Editor =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# ===== File tạm của Word khi đang mở .docx =====
+~$*.docx
