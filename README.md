@@ -5,10 +5,12 @@
 | Thư mục | Nội dung |
 |---|---|
 | `contracts/` | Smart contract Solidity (Hardhat) |
+| `backend/` | API Django REST + PostgreSQL + web3.py |
 | `frontend/` | Web React + ethers.js + Metamask |
 | `shared/` | ABI + địa chỉ contract đã deploy |
-| `docs/` | Đặc tả, kế hoạch, báo cáo |
+| `spec/` | Đặc tả hệ thống (kiến trúc, contract, DB, API, luồng, test) |
+| `docs/` | Báo cáo, slide, tài liệu môn học |
 
 - Quy tắc làm việc cho AI agent: [AGENTS.md](AGENTS.md)
 - Bảng việc: [TASKS.md](TASKS.md)
-- Đặc tả contract: [docs/contract-spec.md](docs/contract-spec.md)
+- Đặc tả: [spec/](spec/README.md)

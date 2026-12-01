@@ -21,6 +21,18 @@ frontend/.vite/
 *.local
 *.tsbuildinfo
 
+# ===== Backend Django (backend/) =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+backend/media/
+backend/staticfiles/
+backend/db.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
+
 # ===== Logs =====
 logs/
 *.log

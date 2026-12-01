@@ -1,6 +1,7 @@
-# Đặc tả Smart Contract — `CertificateRegistry`
+# Design — Smart Contract `CertificateRegistry`
 
-**Phiên bản spec: 1.0** — mọi thay đổi phải tăng số phiên bản và ghi vào "Trao đổi" trong `TASKS.md`.
+**Phiên bản: 1.1** — mọi thay đổi phải tăng số phiên bản và ghi vào "Trao đổi" trong `TASKS.md`.
+(1.1: chỉ thêm thông báo lỗi tiếng Việt, interface không đổi so với 1.0.)
 
 ## Khái niệm
 
@@ -64,6 +65,18 @@ error AlreadyRevoked(bytes32 certId);
 error NotAuthorizedToRevoke(bytes32 certId);
 error InvalidHash();
 ```
+
+Thông báo hiển thị cho người dùng (frontend dùng khi decode lỗi revert):
+
+| Error | Thông báo |
+|---|---|
+| `NotOwner` | Chỉ quản trị viên (owner) mới được thực hiện thao tác này. |
+| `NotIssuer` | Ví này chưa được cấp quyền phát hành văn bằng. |
+| `AlreadyIssued` | Mã văn bằng này đã được cấp trước đó. |
+| `NotFound` | Không tìm thấy văn bằng với mã này. |
+| `AlreadyRevoked` | Văn bằng đã bị thu hồi trước đó. |
+| `NotAuthorizedToRevoke` | Bạn chỉ được thu hồi văn bằng do chính mình cấp. |
+| `InvalidHash` | Mã băm của file không hợp lệ. |
 
 ## File chia sẻ cho frontend
 

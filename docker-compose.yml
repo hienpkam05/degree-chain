@@ -1,0 +1,26 @@
+# PostgreSQL cho backend Django.
+# Chạy:  docker compose up -d      Dừng:  docker compose down
+# Xoá sạch dữ liệu:  docker compose down -v
+#
+# Thông tin đăng nhập DB lấy từ backend/.env (copy từ backend/.env.example).
+# Cổng máy host là 5433 vì 5432 đã có PostgreSQL cài sẵn trên máy.
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: certchain-db
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    ports:
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
